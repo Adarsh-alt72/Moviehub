@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-p@8ojwf9p&q03xhb!y1(%xmqci1!ane&3!4p+=96x++z0^!zq6'
+SECRET_KEY = 'django-insecure-p@8ojwf9p&q03xhb!y1(%xmqci1!ane&3!4p+=96x++z0^!zs9'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
@@ -84,9 +84,16 @@ WSGI_APPLICATION = 'Netflix.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 
-if os.environ.get("DATABASE_URL"):
+
+if os.environ.get("RENDER"):
+    DATABASE_URL = os.environ.get("DATABASE_URL")
+
+    if not DATABASE_URL:
+        raise ValueError("DATABASE_URL is missing on Render")
+
     DATABASES = {
         "default": dj_database_url.config(
+            default=DATABASE_URL,
             conn_max_age=600,
             conn_health_checks=True,
         )
