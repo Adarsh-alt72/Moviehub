@@ -115,6 +115,12 @@ def home_view(request):
                     categories[genre] = []
 
                 categories[genre].append(movie)
+    print("TOTAL CONTENT:", all_content.count())
+
+    print("CONTENT TYPES:", list(
+    all_content.values_list('content_type', flat=True).distinct()))
+
+    print("MOVIE COUNT:", all_content.filter(content_type='movie').count())
 
     return render(request, 'accounts/home.html', {
         'movies': movies,
