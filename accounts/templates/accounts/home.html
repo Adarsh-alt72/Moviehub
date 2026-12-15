@@ -1,0 +1,247 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOVIEHUB | Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+
+<body class="home-page">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <h1 class="logo">MOVIEHUB</h1>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'home' %}#tv-shows">TV Shows</a>
+
+            <a href="{% url 'home' %}#movies">Movies</a>
+
+            <a href="{% url 'my_list' %}">My List</a>
+
+        </div>
+
+        <form method="GET" action="{% url 'home' %}" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search movies..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </nav>
+
+
+    <!-- FEATURED MOVIE BANNER -->
+
+{% if featured_movies %}
+<section class="hero-slideshow">
+
+    {% for featured_movie in featured_movies %}
+
+    <div class="hero-slide {% if forloop.first %}active{% endif %}"
+         style="background-image:
+         linear-gradient(to right, rgba(0,0,0,0.95), rgba(0,0,0,0.2)),
+         url('{% static featured_movie.backdrop %}');">
+
+        <div class="hero-content">
+
+            <span class="hero-label">MOVIEHUB ORIGINAL EXPERIENCE</span>
+
+            <h1>{{ featured_movie.title }}</h1>
+
+            <p>
+                {{ featured_movie.description|default:"Discover your next favourite entertainment experience."|truncatewords:35 }}
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{% url 'play_movie' featured_movie.id %}"
+                   class="play-button">
+                    ▶ Play Now
+                </a>
+
+                <a href="{% url 'movie_detail' featured_movie.id %}"
+                   class="info-button">
+                    ℹ More Info
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+{% endif %}
+
+
+
+    <!-- TRENDING MOVIES -->
+    <section class="movies" id="movies">
+
+        <h2>🔥 Trending Now</h2>
+
+        <div class="movie-container">
+
+            {% for movie in movies %}
+
+                <a href="{% url 'movie_detail' movie.id %}" class="movie-link">
+
+                    <div class="movie-card">
+
+                        <img
+                            src="{% static movie.poster %}"
+                            alt="{{ movie.title }}"
+                        >
+
+                        <h3>{{ movie.title }}</h3>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <p>No movies available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- TV SHOWS -->
+    <section class="movies" id="tv-shows">
+
+        <h2>📺 Popular TV Shows</h2>
+
+        <div class="movie-container">
+
+            {% for show in tv_shows %}
+
+                <a href="{% url 'movie_detail' show.id %}" class="movie-link">
+
+                    <div class="movie-card">
+
+                        <img
+                            src="{% static show.poster %}"
+                            alt="{{ show.title }}"
+                        >
+
+                        <h3>{{ show.title }}</h3>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <p>No TV shows available yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- DYNAMIC GENRE SECTIONS -->
+    {% for genre, genre_movies in categories.items %}
+
+        <section class="movies">
+
+            <h2>{{ genre }} Movies</h2>
+
+            <div class="movie-container">
+
+                {% for movie in genre_movies %}
+
+                    <a href="{% url 'movie_detail' movie.id %}" class="movie-link">
+
+                        <div class="movie-card">
+
+                            <img
+                                src="{% static movie.poster %}"
+                                alt="{{ movie.title }}"
+                            >
+
+                            <h3>{{ movie.title }}</h3>
+
+                        </div>
+
+                    </a>
+
+                {% empty %}
+
+                    <p>No movies available.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endfor %}
+
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+
+        <p>© 2026 MOVIEHUB | Built with Django</p>
+        <p>By Adarsh S.</p>
+
+    </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slides = document.querySelectorAll(".hero-slide");
+
+    if (slides.length <= 1) {
+        return;
+    }
+
+    let currentSlide = 0;
+
+    function showNextSlide() {
+
+        slides[currentSlide].classList.remove("active");
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+    }
+
+    setInterval(showNextSlide, 5000);
+
+});
+</script>
+
+</body>
+</html>

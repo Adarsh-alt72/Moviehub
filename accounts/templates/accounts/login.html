@@ -1,0 +1,104 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | MovieHub</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <nav class="auth-navbar">
+        <a href="{% url 'home' %}" class="auth-logo">MOVIEHUB</a>
+    </nav>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <span class="auth-label">WELCOME BACK</span>
+
+            <h1>Sign In</h1>
+
+            <p class="auth-subtitle">
+                Your next favourite movie is waiting.
+            </p>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p class="{{ message.tags }}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="login_email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="login_email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="login_password">Password</label>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="login_password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <span
+                        id="login_icon"
+                        onclick="togglePassword('login_password', 'login_icon')"
+                    >👁</span>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                New to MovieHub?
+                <a href="{% url 'signup' %}">Create an account</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+    function togglePassword(inputId, iconId) {
+        const password = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+
+        if (password.type === "password") {
+            password.type = "text";
+            icon.textContent = "🙈";
+        } else {
+            password.type = "password";
+            icon.textContent = "👁";
+        }
+    }
+    </script>
+
+</body>
+</html>

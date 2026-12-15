@@ -1,0 +1,187 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ movie.title }} | MovieHub</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+
+<body class="details-page">
+
+    <!-- Navigation -->
+    <nav class="details-navbar">
+        <a href="{% url 'home' %}" class="details-logo">
+            MOVIEHUB
+        </a>
+
+        <a href="{% url 'home' %}" class="back-home">
+            ← Back to Home
+        </a>
+    </nav>
+
+    <!-- Movie Details -->
+    <main class="details-hero">
+
+        <div class="details-poster">
+            <img src="{% static movie.poster %}" alt="{{ movie.title }}">
+        </div>
+
+        <div class="details-content">
+
+            <span class="details-label">NOW STREAMING ON MOVIEHUB</span>
+
+            <h1>{{ movie.title }}</h1>
+
+            <div class="movie-meta">
+                <span>{{ movie.release_year }}</span>
+                <span>{{ movie.genre }}</span>
+                <span>{{ movie.get_content_type_display }}</span>
+            </div>
+
+            <h2>About this title</h2>
+
+            <p class="movie-description">
+                {{ movie.description }}
+            </p>
+
+            <div class="details-actions">
+
+                <a href="{% url 'play_movie' movie.id %}" class="details-play-button">
+                    ▶ Play Now
+                </a>
+
+                <a href="{% url 'add_to_watchlist' movie.id %}" class="details-back-button">
+                    + My List
+                </a>
+
+                <a href="{% url 'home' %}" class="details-back-button">
+                    Browse More
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Ratings and Reviews -->
+    <section class="reviews-section">
+
+        <div class="reviews-heading">
+            <span class="reviews-label">COMMUNITY FEEDBACK</span>
+            <h2>Ratings & Reviews</h2>
+
+            <div class="average-rating">
+                {% if average_rating %}
+                    <span class="rating-number">
+                        {{ average_rating|floatformat:1 }}
+                    </span>
+                    <span class="rating-stars">★★★★★</span>
+                {% else %}
+                    <span class="rating-number">—</span>
+                    <span>No ratings yet</span>
+                {% endif %}
+
+                <p>{{ review_count }} review{{ review_count|pluralize }}</p>
+            </div>
+        </div>
+
+        <!-- Review Form -->
+        <div class="review-form-container">
+
+            <h3>
+                {% if user_review %}
+                    Update Your Review
+                {% else %}
+                    Write a Review
+                {% endif %}
+            </h3>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="review-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="review-field">
+                    <label for="{{ review_form.rating.id_for_label }}">
+                        Your Rating
+                    </label>
+                    {{ review_form.rating }}
+                    {{ review_form.rating.errors }}
+                </div>
+
+                <div class="review-field">
+                    <label for="{{ review_form.comment.id_for_label }}">
+                        Your Review
+                    </label>
+                    {{ review_form.comment }}
+                    {{ review_form.comment.errors }}
+                </div>
+
+                <button type="submit" class="submit-review-button">
+                    {% if user_review %}
+                        Update Review
+                    {% else %}
+                        Submit Review
+                    {% endif %}
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Display Reviews -->
+        <div class="review-list">
+
+            <h3>What People Are Saying</h3>
+
+            {% for review in reviews %}
+
+                <div class="review-card">
+
+                    <div class="review-card-header">
+                        <h4>{{ review.user.username }}</h4>
+
+                        <span class="review-rating">
+                            {{ review.rating }} / 5 ★
+                        </span>
+                    </div>
+
+                    <p>{{ review.comment }}</p>
+
+                    <small>
+                        Reviewed on {{ review.created_at|date:"d M Y" }}
+                    </small>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-reviews">
+                    <h3>Be the first to review!</h3>
+                    <p>Share your thoughts about {{ movie.title }}.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer class="details-footer">
+        <p>© 2026 MovieHub | Built with Django</p>
+        <p>By Adarsh S.</p>
+    </footer>
+
+</body>
+</html>

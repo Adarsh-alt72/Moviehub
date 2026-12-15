@@ -1,0 +1,83 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My List | MovieHub</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+
+<body class="my-list-page">
+
+    <nav class="details-navbar">
+        <a href="{% url 'home' %}" class="details-logo">
+            MOVIEHUB
+        </a>
+
+        <a href="{% url 'home' %}" class="back-home">
+            ← Back to Home
+        </a>
+    </nav>
+
+    <main class="my-list-container">
+
+        <div class="my-list-heading">
+            <span class="my-list-label">YOUR PERSONAL COLLECTION</span>
+            <h1>My List</h1>
+            <p class="my-list-subtitle">
+                Your favourite entertainment, all in one place.
+            </p>
+        </div>
+
+        <div class="my-list-movies">
+
+            {% for item in watchlist %}
+
+                <div class="my-list-card">
+
+                    <a href="{% url 'movie_detail' item.movie.id %}" class="movie-link">
+
+                        <div class="my-list-poster">
+                            <img src="{% static item.movie.poster %}"
+                                 alt="{{ item.movie.title }}">
+                        </div>
+
+                        <h3>{{ item.movie.title }}</h3>
+
+                    </a>
+
+                    <a href="{% url 'remove_from_watchlist' item.movie.id %}"
+                       class="remove-button">
+                        ✕ Remove from List
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-list">
+                    <h2>Your collection is waiting!</h2>
+                    <p>You haven't added any movies yet.</p>
+                    <a href="{% url 'home' %}" class="explore-button">
+                        Explore MovieHub
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <footer class="details-footer">
+        <p>© 2026 MovieHub | Buit By Django</p>
+        <p>By Adarsh S.</p>
+    </footer>
+
+</body>
+</html>

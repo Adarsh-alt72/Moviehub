@@ -1,0 +1,121 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | MovieHub</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <nav class="auth-navbar">
+        <a href="{% url 'home' %}" class="auth-logo">MOVIEHUB</a>
+    </nav>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <span class="auth-label">JOIN MOVIEHUB</span>
+
+            <h1>Create Account</h1>
+
+            <p class="auth-subtitle">
+                Your entertainment journey starts here.
+            </p>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p class="{{ message.tags }}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="signup_email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="signup_email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="signup_password">Create Password</label>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="signup_password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                    <span
+                        id="signup_icon1"
+                        onclick="togglePassword('signup_password', 'signup_icon1')"
+                    >👁</span>
+                </div>
+
+                <label for="confirm_password">Confirm Password</label>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                    <span
+                        id="signup_icon2"
+                        onclick="togglePassword('confirm_password', 'signup_icon2')"
+                    >👁</span>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign In</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+    function togglePassword(inputId, iconId) {
+        const password = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+
+        if (password.type === "password") {
+            password.type = "text";
+            icon.textContent = "🙈";
+        } else {
+            password.type = "password";
+            icon.textContent = "👁";
+        }
+    }
+    </script>
+
+</body>
+</html>

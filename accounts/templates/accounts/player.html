@@ -1,0 +1,243 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ movie.title }} | MovieHub Player</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+</head>
+
+<body class="player-page">
+
+    <nav class="player-navbar">
+
+        <a href="{% url 'home' %}" class="details-logo">
+            MOVIEHUB
+        </a>
+
+        <a href="{% url 'movie_detail' movie.id %}" class="back-home">
+            ← Back to Details
+        </a>
+
+    </nav>
+
+    <main class="player-container">
+
+        <div class="player-heading">
+            <span class="player-label">NOW PLAYING</span>
+            <h1>{{ movie.title }}</h1>
+            <p>{{ movie.release_year }} · {{ movie.genre }}</p>
+        </div>
+
+<div class="video-wrapper">
+
+    {% if movie.video_file %}
+
+        <video preload="metadata" playsinline>
+            <source src="{{ movie.video_file.url }}" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <div class="custom-controls">
+
+    <button type="button" id="playPauseBtn">▶</button>
+
+    <button type="button" id="rewindBtn">↺ 10s</button>
+
+    <button type="button" id="forwardBtn">10s ↻</button>
+
+    <span id="currentTime">00:00</span>
+
+    <input
+        type="range"
+        id="progressBar"
+        value="0"
+        min="0"
+        max="100"
+    >
+
+    <select id="playbackSpeed">
+    <option value="0.5">0.5x</option>
+    <option value="0.75">0.75x</option>
+    <option value="1" selected>1x</option>
+    <option value="1.25">1.25x</option>
+    <option value="1.5">1.5x</option>
+    <option value="1.75">1.75x</option>
+    <option value="2">2x</option>
+</select>
+
+    <span id="duration">00:00</span>
+
+    <button type="button" id="muteBtn">🔊</button>
+
+    <input
+        type="range"
+        id="volumeBar"
+        min="0"
+        max="1"
+        step="0.1"
+        value="1"
+    >
+
+    <button type="button" id="fullscreenBtn">⛶</button>
+
+</div>
+
+    {% elif movie.trailer_url %}
+
+        <iframe
+            src="{{ movie.trailer_url }}"
+            title="{{ movie.title }} trailer"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+
+    {% else %}
+
+        <div class="no-trailer">
+            <h2>Coming Soon</h2>
+            <p>We haven't uploaded a video for this title yet.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+        <section class="player-information">
+            <h2>About this title</h2>
+
+            <p class="player-description">
+                {{ movie.description }}
+            </p>
+
+            <a href="{% url 'movie_detail' movie.id %}" class="player-back-button">
+                ← Back to Movie Details
+            </a>
+        </section>
+
+    </main>
+
+<script>
+const video = document.querySelector(".video-wrapper video");
+
+const playPauseBtn = document.getElementById("playPauseBtn");
+const rewindBtn = document.getElementById("rewindBtn");
+const forwardBtn = document.getElementById("forwardBtn");
+
+const progressBar = document.getElementById("progressBar");
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
+
+const muteBtn = document.getElementById("muteBtn");
+const volumeBar = document.getElementById("volumeBar");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const playbackSpeed = document.getElementById("playbackSpeed"); 
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "00:00";
+
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+if (video) {
+
+    playPauseBtn.addEventListener("click", () => {
+        if (video.paused) {
+            video.play();
+        } else {
+            video.pause();
+
+            playbackSpeed.addEventListener("change", () => {
+    video.playbackRate = Number(playbackSpeed.value);
+});
+        }
+    });
+
+    video.addEventListener("play", () => {
+        playPauseBtn.textContent = "❚❚";
+    });
+
+    video.addEventListener("pause", () => {
+        playPauseBtn.textContent = "▶";
+    });
+
+    function seekBy(seconds) {
+
+    if (!Number.isFinite(video.currentTime)) {
+        return;
+    }
+
+    let newTime = video.currentTime + seconds;
+
+    // Prevent seeking before the beginning
+    newTime = Math.max(0, newTime);
+
+    // Prevent seeking beyond the end
+    if (Number.isFinite(video.duration)) {
+        newTime = Math.min(video.duration, newTime);
+    }
+
+    video.currentTime = newTime;
+}
+
+rewindBtn.addEventListener("click", () => {
+    seekBy(-10);
+});
+
+forwardBtn.addEventListener("click", () => {
+    seekBy(10);
+});
+    video.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(video.duration);
+    });
+
+    video.addEventListener("timeupdate", () => {
+        currentTime.textContent = formatTime(video.currentTime);
+
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+            progressBar.value =
+                (video.currentTime / video.duration) * 100;
+        }
+    });
+
+    progressBar.addEventListener("input", () => {
+        if (Number.isFinite(video.duration)) {
+            video.currentTime =
+                (progressBar.value / 100) * video.duration;
+        }
+    });
+
+    muteBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        muteBtn.textContent = video.muted ? "🔇" : "🔊";
+    });
+
+    volumeBar.addEventListener("input", () => {
+        video.volume = Number(volumeBar.value);
+        video.muted = video.volume === 0;
+        muteBtn.textContent = video.muted ? "🔇" : "🔊";
+    });
+
+    fullscreenBtn.addEventListener("click", () => {
+        const player = document.querySelector(".video-wrapper");
+
+        if (!document.fullscreenElement) {
+            player.requestFullscreen();
+        } else {
+            document.exitFullscreen();
+        }
+    });
+
+}
+</script>
+
+</body>
+</html>

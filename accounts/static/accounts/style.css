@@ -1,0 +1,2698 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000000;
+    color: white;
+}
+
+.background {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.75),
+            rgba(0, 0, 0, 0.85)
+        ),
+        url("https://pimwp.s3-accelerate.amazonaws.com/2022/08/netflix.jpg")
+         center/cover no-repeat;
+}
+
+nav {
+    padding: 25px 50px;
+}
+
+.logo {
+    color: #d5090f;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.login-container {
+    width: 400px;
+    margin: 30px auto;
+    padding: 50px 45px;
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 5px;
+}
+
+.login-container h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.login-container form input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: white;
+    font-size: 15px;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 15px;
+    background: #565252;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background: #c11119;
+}
+
+.remember {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #b3b3b3;
+}
+
+.remember a,
+.signup a {
+    color: white;
+    text-decoration: none;
+}
+
+.signup {
+    margin-top: 65px;
+    color: #aaa;
+    font-size: 15px;
+}
+
+.signup a {
+    font-weight: bold;
+}
+
+@media (max-width: 500px) {
+    .login-container {
+        width: 90%;
+        padding: 35px 25px;
+    }
+
+    nav {
+        padding: 20px;
+    }
+}
+
+.messages {
+    margin-bottom: 15px;
+}
+
+.messages p {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.success-message {
+    color: #46d369;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 45px;
+    background: #141414;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #e50914;
+}
+
+.navbar button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    height: 450px;
+
+    background:
+        linear-gradient(
+            to right,
+            #141414,
+            transparent
+        ),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 50px;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.hero-content button {
+    background: white;
+    color: black;
+    padding: 12px 25px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* MOVIE SECTION */
+
+.movies {
+    padding: 30px 45px;
+}
+
+.movies h2 {
+    margin-bottom: 20px;
+}
+
+.movie-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+}
+
+.movie-card {
+    min-width: 180px;
+    height: 240px;
+    background: #333;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.08);
+    background: #555;
+}
+
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 45px;
+}
+
+.password-field span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+
+/* MOVIE POSTER SECTION */
+
+.movies {
+    padding: 30px 4%;
+    background-color: #000000;
+}
+
+.movies h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.movie-container {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+    scrollbar-width: thin;
+}
+
+.movie-card {
+    flex: 0 0 180px;
+    width: 180px;
+    background-color: #222;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card h3 {
+    color: white;
+    font-size: 15px;
+    padding: 12px;
+    margin: 0;
+    text-align: center;
+}
+
+.movie-card:hover {
+    transform: scale(1.08);
+}
+
+.movie-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.movie-container::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+.hero-content h1 {
+    font-family: 'Bebas Neue', Impact, sans-serif !important;
+    font-size: 65px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: white;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+.movie-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.movie-link:hover {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   MOVIE DETAILS PAGE
+============================== */
+
+.details-page {
+    background: #101010;
+    color: white;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+
+.details-navbar {
+    height: 75px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080808;
+}
+
+.details-logo {
+    color: #e50914;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.back-home {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.back-home:hover {
+    color: #e50914;
+}
+
+/* Main Movie Section */
+
+.details-hero {
+    max-width: 1200px;
+    margin: 70px auto;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+/* Poster */
+
+.details-poster {
+    flex: 0 0 330px;
+}
+
+.details-poster img {
+    width: 100%;
+    height: 490px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    transition: transform 0.3s ease;
+}
+
+.details-poster img:hover {
+    transform: scale(1.03);
+}
+
+/* Movie Information */
+
+.details-content {
+    flex: 1;
+}
+
+.details-label {
+    color: #e50914;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.details-content h1 {
+    font-size: 55px;
+    margin: 15px 0;
+    font-weight: 800;
+}
+
+.movie-meta {
+    display: flex;
+    gap: 20px;
+    color: #bdbdbd;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.details-content h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.movie-description {
+    color: #c5c5c5;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* Buttons */
+
+.details-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.details-play-button {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.details-play-button:hover {
+    background: #b20710;
+}
+
+.details-back-button {
+    background: #333;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.details-back-button:hover {
+    background: #555;
+}
+
+/* Footer */
+
+.details-footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    border-top: 1px solid #252525;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .details-hero {
+        flex-direction: column;
+        margin: 35px auto;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .details-poster {
+        flex: none;
+        width: 230px;
+    }
+
+    .details-poster img {
+        height: 340px;
+    }
+
+    .details-content h1 {
+        font-size: 36px;
+    }
+
+    .movie-meta,
+    .details-actions {
+        justify-content: center;
+    }
+
+    .movie-description {
+        font-size: 15px;
+    }
+}
+
+
+/* MOVIE PLAYER PAGE */
+
+.player-page {
+    background: #080808;
+    color: white;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.player-navbar {
+    height: 75px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111;
+}
+
+.player-container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.player-container h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.video-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #181818;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.no-trailer {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.no-trailer h2 {
+    color: #e50914;
+}
+
+.player-description {
+    color: #bbb;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+
+
+/* PROFESSIONAL MY LIST PAGE */
+
+.my-list-page {
+    background: #141414;
+    min-height: 100vh;
+    color: white;
+}
+
+.my-list-container {
+    padding: 120px 5% 60px;
+}
+
+.my-list-container h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.my-list-subtitle {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+/* Horizontal movie layout */
+
+.my-list-movies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.my-list-card {
+    width: 190px;
+    flex: 0 0 190px;
+    background: #202020;
+    border-radius: 9px;
+    overflow: hidden;
+    padding-bottom: 14px;
+    transition: transform 0.3s ease;
+}
+
+.my-list-card:hover {
+    transform: translateY(-5px);
+}
+
+.my-list-card .movie-link {
+    display: block;
+    text-decoration: none;
+}
+
+.my-list-card img {
+    display: block;
+    width: 100%;
+    height: 275px;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.my-list-card h3 {
+    color: white;
+    font-size: 15px;
+    margin: 12px 10px;
+    text-align: left;
+}
+
+/* Professional remove button */
+
+.remove-button {
+    display: inline-block;
+    margin: 2px 10px 0;
+    padding: 7px 12px;
+    border: 1px solid #777;
+    border-radius: 4px;
+    background: transparent;
+    color: #ddd;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.remove-button:hover {
+    background: #e50914;
+    border-color: #e50914;
+    color: white;
+}
+
+.empty-list {
+    color: #aaa;
+    font-size: 18px;
+}
+
+
+/* MY LIST - FINAL POSTER AND CARD FIX */
+
+body.my-list-page .my-list-movies {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 20px 0;
+}
+
+body.my-list-page .my-list-card {
+    width: 190px;
+    min-width: 190px;
+    max-width: 190px;
+    height: auto;
+    flex: 0 0 190px;
+    display: block;
+    background: #202020;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0 0 14px;
+}
+
+body.my-list-page .my-list-card .movie-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+}
+
+body.my-list-page .my-list-card img {
+    display: block;
+    width: 190px;
+    height: 275px;
+    min-width: 190px;
+    max-width: 190px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+}
+
+body.my-list-page .my-list-card h3 {
+    color: white;
+    font-size: 15px;
+    margin: 12px 10px;
+    text-align: left;
+}
+
+body.my-list-page .remove-button {
+    display: inline-block;
+    margin: 2px 10px 0;
+    padding: 8px 13px;
+    background: transparent;
+    border: 1px solid #777;
+    border-radius: 4px;
+    color: #ddd;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+body.my-list-page .remove-button:hover {
+    background: #e50914;
+    border-color: #e50914;
+    color: white;
+}
+
+
+/* NETFLIX SEARCH BAR */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-form input {
+    width: 190px;
+    padding: 10px 13px;
+    background: #222;
+    border: 1px solid #777;
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: width 0.3s ease, border-color 0.3s ease;
+}
+
+.search-form input:focus {
+    width: 230px;
+    border-color: white;
+}
+
+.search-form input::placeholder {
+    color: #aaa;
+}
+
+.search-form button {
+    padding: 10px 16px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-form button:hover {
+    background: #b20710;
+}
+
+
+/* =====================================
+   PROFESSIONAL NETFLIX HOMEPAGE
+===================================== */
+
+.home-page {
+    background: #080808;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+.home-page .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 75px;
+    padding: 15px 5%;
+    background: rgba(8, 8, 8, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.home-page .logo {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+}
+
+.home-page .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.home-page .nav-links a {
+    font-size: 14px;
+    color: #ddd;
+    transition: color 0.3s ease;
+}
+
+.home-page .nav-links a:hover {
+    color: #e50914;
+}
+
+/* SEARCH */
+
+.home-page .search-form input {
+    background: #181818;
+    border: 1px solid #444;
+    border-radius: 5px;
+}
+
+.home-page .search-form input:focus {
+    border-color: #e50914;
+}
+
+/* CINEMATIC HERO */
+
+.home-page .hero {
+    min-height: 540px;
+    height: 72vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 70px 6%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.95) 0%,
+            rgba(0,0,0,0.65) 45%,
+            rgba(0,0,0,0.1) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #080808 0%,
+            transparent 40%
+        ),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba")
+        center/cover no-repeat;
+}
+
+.home-page .hero-content {
+    max-width: 620px;
+    position: relative;
+    z-index: 2;
+}
+
+.home-page .hero-content h1 {
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.05;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.home-page .hero-content p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+/* HERO BUTTONS */
+
+.home-page .hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.home-page .hero-actions a,
+.home-page .hero-actions button {
+    padding: 13px 27px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.home-page .play-button {
+    background: white;
+    color: black;
+}
+
+.home-page .info-button {
+    background: rgba(109,109,110,0.75);
+    color: white;
+}
+
+.home-page .hero-actions a:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+/* MOVIE ROWS */
+
+.home-page .movies {
+    padding: 32px 5%;
+    background: transparent;
+}
+
+.home-page .movies h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.home-page .movie-container {
+    gap: 20px;
+    padding: 12px 5px 25px;
+}
+
+.home-page .movie-card {
+    flex: 0 0 190px;
+    width: 190px;
+    background: #151515;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.home-page .movie-card img {
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    transition: filter 0.35s ease;
+}
+
+.home-page .movie-card h3 {
+    padding: 12px 8px;
+    font-size: 14px;
+}
+
+.home-page .movie-card:hover {
+    transform: scale(1.07) translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+    z-index: 5;
+}
+
+.home-page .movie-card:hover img {
+    filter: brightness(1.12);
+}
+
+/* SCROLLBAR */
+
+.home-page .movie-container {
+    scrollbar-width: thin;
+    scrollbar-color: #555 #111;
+}
+
+.home-page .movie-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.home-page .movie-container::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+    .home-page .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .home-page .nav-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-page .navbar {
+        padding: 15px 4%;
+    }
+
+    .home-page .logo {
+        font-size: 32px;
+    }
+
+    .home-page .nav-links {
+        width: 100%;
+        gap: 12px;
+    }
+
+
+.home-page .hero {
+    min-height: 600px;
+    height: 75vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 70px 6%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.95) 0%,
+            rgba(0,0,0,0.65) 45%,
+            rgba(0,0,0,0.15) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #080808 0%,
+            transparent 50%
+        ),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba")
+        center/cover no-repeat;
+}
+
+
+    .home-page .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .home-page .hero-content p {
+        font-size: 15px;
+    }
+
+    .home-page .movie-card {
+        flex: 0 0 155px;
+        width: 155px;
+    }
+
+    .home-page .movie-card img {
+        height: 230px;
+    }
+
+    .home-page .movies {
+        padding: 25px 4%;
+    }
+}
+
+
+/* HERO LABEL */
+
+.home-page .hero-label {
+    display: inline-block;
+    color: #e50914;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* HERO BUTTON LAYOUT */
+
+.home-page .hero-actions {
+    align-items: center;
+}
+
+/* FOOTER */
+
+.home-page .home-footer {
+    padding: 35px 5%;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #222;
+    font-size: 13px;
+}
+
+.home-page .hero {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    min-height: 470px;
+}
+
+
+/* NETFLIX FEATURED MOVIE SLIDESHOW */
+
+
+.home-page .hero-slideshow {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    background: #141414;
+}
+
+.home-page .hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+
+.home-page .hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.home-page .hero-slide .hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.home-page .hero-slide h1 {
+    font-size: 65px;
+    color: white;
+    margin: 20px 0;
+    text-transform: uppercase;
+}
+
+.home-page .hero-slide p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 550px;
+}
+
+@media (max-width: 768px) {
+    .home-page .hero-slideshow {
+        height: 400px;
+    }
+
+    .home-page .hero-slide {
+        padding: 25px;
+    }
+
+    .home-page .hero-slide h1 {
+        font-size: 38px;
+    }
+}
+
+
+/* =================================
+   MOVIEHUB - MIDNIGHT BLUE & CYAN
+   HOMEPAGE THEME
+================================= */
+
+.home-page {
+    background: #EAF5FA !important;
+    color: #102D40;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVIGATION */
+
+.home-page .navbar {
+    background: #0B1824 !important;
+    border-bottom: 1px solid rgba(80, 197, 232, 0.2);
+    padding: 18px 5%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.home-page .logo {
+    color: #50C5E8 !important;
+    letter-spacing: 2px;
+}
+
+.home-page .nav-links a {
+    color: #D0E4EF !important;
+    transition: color 0.3s ease;
+}
+
+.home-page .nav-links a:hover {
+    color: #50C5E8 !important;
+}
+
+/* SEARCH */
+
+.home-page .search-form input {
+    background: #172B3A;
+    color: white;
+    border: 1px solid #36566A;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.home-page .search-form input::placeholder {
+    color: #A9C0CF;
+}
+
+.home-page .search-form button,
+.home-page .navbar button {
+    background: #50C5E8;
+    color: #0B1824;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* MOVIE SECTIONS */
+
+.home-page .movies {
+    background: #004464 !important;
+    padding: 30px 5%;
+}
+
+.home-page .movies h2 {
+    color: #f4fbff !important;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* MOVIE CARDS */
+
+.home-page .movie-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E8F1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(16, 45, 64, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-page .movie-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(16, 45, 64, 0.18);
+}
+
+.home-page .movie-card h3 {
+    color: #173D55 !important;
+    padding: 10px;
+}
+
+/* FOOTER */
+
+.home-page .home-footer {
+    background: #0B1824;
+    color: #7ac8ff;
+    padding: 25px;
+    text-align: center;
+}
+
+/* MOVIEHUB HERO SLIDESHOW */
+
+.home-page .hero-slideshow {
+    background: #0B1824;
+}
+
+.home-page .hero-slide {
+    background-color: #0B1824;
+}
+
+.home-page .hero-slide .hero-label {
+    display: inline-block;
+    color: #50C5E8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.home-page .hero-slide h1 {
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.home-page .hero-slide p {
+    color: #D0E4EF;
+}
+
+.home-page .hero-slide .play-button {
+    background: #50C5E8;
+    color: #0B1824;
+    border: 1px solid #50C5E8;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.home-page .hero-slide .play-button:hover {
+    background: #A3E9FA;
+    transform: translateY(-3px);
+}
+
+.home-page .hero-slide .info-button {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    padding: 12px 24px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.home-page .hero-slide .info-button:hover {
+    background: #FFFFFF;
+    color: #0B1824;
+}
+
+/* MOVIEHUB - MOVIE CARD REDESIGN */
+
+.home-page .movie-container {
+    gap: 22px;
+}
+
+.home-page .movie-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E8F1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(16, 45, 64, 0.08);
+    transition: all 0.3s ease;
+}
+
+.home-page .movie-card:hover {
+    transform: translateY(-8px);
+    border-color: #50C5E8;
+    box-shadow: 0 12px 25px rgba(80, 197, 232, 0.22);
+}
+
+
+.home-page .movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.home-page .movie-card:hover img {
+    transform: scale(1.06);
+}
+
+.home-page .movie-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(16, 45, 64, 0.18);
+}
+
+
+
+.home-page .movie-card h3 {
+    color: #173D55 !important;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px;
+    margin: 0;
+    line-height: 1.5;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.home-page .movie-card:hover h3 {
+    color: #159CC5 !important;
+}
+
+
+
+/* =====================================
+   MOVIEHUB - MOVIE DETAILS PAGE
+   MIDNIGHT BLUE & CYAN THEME
+===================================== */
+
+.details-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #103b4f;
+    color: #102D40;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVIGATION */
+
+.details-page .details-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #0B1824;
+    border-bottom: 1px solid rgba(80, 197, 232, 0.25);
+}
+
+.details-page .details-logo {
+    color: #50C5E8;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.details-page .back-home {
+    color: #D0E4EF;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.details-page .back-home:hover {
+    color: #50C5E8;
+}
+
+/* MAIN DETAILS SECTION */
+
+.details-page .details-hero {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    padding: 65px 8%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* POSTER */
+
+.details-page .details-poster {
+    flex: 0 0 320px;
+}
+
+.details-page .details-poster img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(16, 45, 64, 0.2);
+    border: 2px solid #D5E8F1;
+}
+
+/* MOVIE INFORMATION */
+
+.details-page .details-content {
+    flex: 1;
+}
+
+.details-page .details-label {
+    color: #159AC2;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.details-page .details-content h1 {
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 800;
+    margin: 18px 0;
+}
+
+.details-page .movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 30px;
+}
+
+.details-page .movie-meta span {
+    background: #D5EDF6;
+    color: #174765;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.details-page .details-content h2 {
+    color: #fdfeff;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.details-page .movie-description {
+    color: #edf2f5;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 650px;
+}
+
+/* ACTION BUTTONS */
+
+.details-page .details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.details-page .details-play-button,
+.details-page .details-back-button {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.details-page .details-play-button {
+    background: #0896c1;
+    color: #0B1824;
+    border: 1px solid #50C5E8;
+}
+
+.details-page .details-play-button:hover {
+    background: #A3E9FA;
+    transform: translateY(-3px);
+}
+
+.details-page .details-back-button {
+    background: #21649f;
+    color: #f5fbff;
+    border: 1px solid #B9DCEB;
+}
+
+.details-page .details-back-button:hover {
+    background: #60b5f7;
+    color: #FFFFFF;
+    border-color: #3ea9fb;
+}
+
+/* FOOTER */
+
+.details-page .details-footer {
+    background: #0B1824;
+    color: #B7CAD8;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .details-page .details-hero {
+        flex-direction: column;
+        padding: 35px 6%;
+        gap: 30px;
+        align-items: stretch;
+    }
+
+    .details-page .details-poster {
+        flex: none;
+        width: 100%;
+        max-width: 280px;
+        margin: auto;
+    }
+
+    .details-page .details-poster img {
+        height: auto;
+    }
+
+    .details-page .details-content h1 {
+        font-size: 34px;
+    }
+
+    .details-page .details-actions {
+        flex-direction: column;
+    }
+
+    .details-page .details-actions a {
+        text-align: center;
+    }
+}
+
+
+/* =====================================
+   MOVIEHUB - CINEMATIC PLAYER PAGE
+===================================== */
+
+.player-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #07131E;
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* PLAYER NAVBAR */
+
+.player-page .player-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #0B1824;
+    border-bottom: 1px solid rgba(80, 197, 232, 0.2);
+}
+
+.player-page .details-logo {
+    color: #50C5E8;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.player-page .back-home {
+    color: #D0E4EF;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.player-page .back-home:hover {
+    color: #50C5E8;
+}
+
+/* PLAYER CONTAINER */
+
+.player-page .player-container {
+    max-width: 1150px;
+    width: 90%;
+    margin: 45px auto;
+}
+
+/* MOVIE HEADING */
+
+.player-page .player-heading {
+    margin-bottom: 25px;
+}
+
+.player-page .player-label {
+    color: #50C5E8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.player-page .player-heading h1 {
+    color: #FFFFFF;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.player-page .player-heading p {
+    color: #A9C0CF;
+    font-size: 14px;
+}
+
+/* VIDEO PLAYER */
+
+.player-page .video-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    border: 1px solid #24465C;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+}
+
+.player-page .video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* NO TRAILER MESSAGE */
+
+.player-page .no-trailer {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #B7CAD8;
+    padding: 20px;
+}
+
+.player-page .no-trailer h2 {
+    color: #50C5E8;
+}
+
+/* MOVIE INFORMATION */
+
+.player-page .player-information {
+    margin-top: 35px;
+    padding: 28px;
+    background: #102333;
+    border: 1px solid #24465C;
+    border-radius: 10px;
+}
+
+.player-page .player-information h2 {
+    color: #50C5E8;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.player-page .player-description {
+    color: #D0E4EF;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* BACK BUTTON */
+
+.player-page .player-back-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    background: #50C5E8;
+    color: #0B1824;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.player-page .player-back-button:hover {
+    background: #A3E9FA;
+    transform: translateY(-3px);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .player-page .player-container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .player-page .player-heading h1 {
+        font-size: 28px;
+    }
+
+    .player-page .player-information {
+        padding: 20px;
+    }
+}
+
+
+/* =====================================
+   MOVIEHUB - MY LIST PAGE
+   MIDNIGHT BLUE & CYAN THEME
+===================================== */
+
+.my-list-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #10678f;
+    color: #102D40;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVIGATION */
+
+.my-list-page .details-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #0B1824;
+    border-bottom: 1px solid rgba(80, 197, 232, 0.2);
+}
+
+.my-list-page .details-logo {
+    color: #50C5E8;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.my-list-page .back-home {
+    color: #D0E4EF;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.my-list-page .back-home:hover {
+    color: #f8fdff;
+}
+
+/* MAIN CONTAINER */
+
+.my-list-page .my-list-container {
+    max-width: 1350px;
+    width: 90%;
+    margin: 55px auto;
+    min-height: 65vh;
+}
+
+/* PAGE HEADING */
+
+.my-list-page .my-list-heading {
+    margin-bottom: 40px;
+}
+
+.my-list-page .my-list-label {
+    color: #fdfdfd;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.my-list-page .my-list-heading h1 {
+    font-size: 42px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: #ffffff;
+    margin: 12px 0;
+}
+
+.my-list-page .my-list-subtitle {
+    color: #ffffff;
+    font-size: 20px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+/* MOVIE GRID */
+
+.my-list-page .my-list-movies {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 30px;
+}
+
+/* MOVIE CARD */
+
+.my-list-page .my-list-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E8F1;
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(16, 45, 64, 0.08);
+    transition: 0.3s ease;
+}
+
+.my-list-page .my-list-card:hover {
+    transform: translateY(-7px);
+    border-color: #50C5E8;
+    box-shadow: 0 12px 25px rgba(80, 197, 232, 0.2);
+}
+
+.my-list-page .movie-link {
+    text-decoration: none;
+}
+
+.my-list-page .my-list-poster {
+    width: 100%;
+    height: 275px;
+    overflow: hidden;
+}
+
+.my-list-page .my-list-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.my-list-page .my-list-card:hover img {
+    transform: scale(1.06);
+}
+
+.my-list-page .my-list-card h3 {
+    color: #173D55;
+    font-size: 15px;
+    padding: 0 12px;
+    margin: 14px 0;
+}
+
+/* REMOVE BUTTON */
+
+.my-list-page .remove-button {
+    display: block;
+    margin: 0 12px;
+    padding: 9px;
+    text-align: center;
+    background: #FFF1F1;
+    color: #C0394B;
+    border: 1px solid #F1C5CA;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.my-list-page .remove-button:hover {
+    background: #C0394B;
+    color: #FFFFFF;
+}
+
+/* EMPTY WATCHLIST */
+
+.my-list-page .empty-list {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 75px 20px;
+    background: #FFFFFF;
+    border: 1px dashed #9BCBDD;
+    border-radius: 14px;
+}
+
+.my-list-page .empty-list h2 {
+    color: #173D55;
+    font-size: 27px;
+}
+
+.my-list-page .empty-list p {
+    color: #648093;
+    margin-bottom: 25px;
+}
+
+.my-list-page .explore-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #50C5E8;
+    color: #0B1824;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.my-list-page .explore-button:hover {
+    background: #A3E9FA;
+}
+
+/* FOOTER */
+
+.my-list-page .details-footer {
+    background: #0B1824;
+    color: #B7CAD8;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .my-list-page .my-list-container {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .my-list-page .my-list-heading h1 {
+        font-size: 32px;
+    }
+
+    .my-list-page .my-list-movies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .my-list-page .my-list-poster {
+        height: 220px;
+    }
+}
+
+/* MOVIEHUB NAVBAR SPACING */
+
+.home-page .nav-links {
+    margin-left: 45px;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .home-page .nav-links {
+        margin-left: 15px;
+        gap: 12px;
+    }
+}
+
+
+/* =====================================
+   MOVIEHUB - LOGIN & AUTHENTICATION
+===================================== */
+
+
+.auth-page {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(7, 19, 30, 0.72),
+            rgba(7, 19, 30, 0.85)
+        ),
+        url("../backdrops/auth-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* NAVIGATION */
+
+.auth-navbar {
+    padding: 25px 7%;
+}
+
+.auth-logo {
+    color: #50C5E8;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+/* LOGIN CONTAINER */
+
+.auth-container {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px;
+    background: rgba(16, 43, 61, 0.95);
+    border: 1px solid rgba(80, 197, 232, 0.25);
+    border-radius: 15px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+}
+
+/* HEADING */
+
+.auth-label {
+    color: #50C5E8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.auth-card h1 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: #FFFFFF;
+}
+
+.auth-subtitle {
+    color: #B7CAD8;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-card label {
+    color: #D0E4EF;
+    font-size: 13px;
+    margin: 15px 0 8px;
+}
+
+.auth-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #0B1824;
+    color: #FFFFFF;
+    border: 1px solid #36566A;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.auth-card input:focus {
+    border-color: #50C5E8;
+    box-shadow: 0 0 0 3px rgba(80, 197, 232, 0.12);
+}
+
+.auth-card input::placeholder {
+    color: #829CAB;
+}
+
+/* PASSWORD FIELD */
+
+.auth-card .password-field {
+    position: relative;
+    width: 100%;
+}
+
+.auth-card .password-field input {
+    padding-right: 45px;
+}
+
+.auth-card .password-field span {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* SIGN IN BUTTON */
+
+.auth-submit {
+    margin-top: 28px;
+    padding: 14px;
+    background: #50C5E8;
+    color: #0B1824;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-submit:hover {
+    background: #A3E9FA;
+    transform: translateY(-2px);
+}
+
+/* SIGNUP LINK */
+
+.auth-switch {
+    margin-top: 28px;
+    text-align: center;
+    color: #B7CAD8;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #50C5E8;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* MESSAGES */
+
+.auth-card .messages p {
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #D0E4EF;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 30px;
+    }
+
+    .auth-logo {
+        font-size: 24px;
+    }
+}
+
+.home-page .search-form {
+    margin-right: 20px;
+}
+
+.home-page .logout-form {
+    margin-left: 20px;
+}
+
+/* =================================
+   MOVIEHUB RATINGS & REVIEWS
+================================= */
+
+.reviews-section {
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #53bdf7;
+    border: 1px solid #D5E8F1;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(248, 243, 243, 0.07);
+}
+
+.reviews-heading {
+    margin-bottom: 35px;
+}
+
+.reviews-label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+.reviews-heading h2 {
+    color: #fefefe;
+    font-size: 30px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 10px 0 20px;
+
+}
+
+
+.average-rating {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.rating-number {
+    color: #fefefe;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.rating-stars {
+    color: #F5B942;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.average-rating p {
+    color: #fefefe;
+    width: 100%;
+    margin: 0;
+    font-size: 14px;
+}
+
+.review-form-container {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 45px;
+}
+
+.review-form-container h3,
+.review-list > h3 {
+    color: #f4f4f4;
+    font-size: 21px;
+     margin-bottom: 22px;
+     font-family: 'Times New Roman', Times, serif;
+}
+
+.review-field {
+    margin-bottom: 20px;
+}
+
+.review-field label {
+    display: block;
+    color: #f6f6f6;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.review-rating,
+.review-comment {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #C7DDE8;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #ffffff;
+    font-family: sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.review-comment {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.review-rating:focus,
+.review-comment:focus {
+    outline: none;
+    border-color: #159CC5;
+    box-shadow: 0 0 0 3px rgba(21, 156, 197, 0.12);
+}
+
+.submit-review-button {
+    background: #159CC5;
+    color: #ffffff;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-review-button:hover {
+    background: #f1f1f1;
+    transform: translateY(-2px);
+}
+
+.review-card {
+    padding: 22px;
+    border: 1px solid #D5E8F1;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    background: #FFFFFF;
+    transition: 0.3s ease;
+}
+
+.review-card:hover {
+    border-color: #50C5E8;
+    transform: translateY(-2px);
+}
+
+.review-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.review-card-header h4 {
+    color: #e4e6e8;
+    margin: 0;
+    font-size: 16px;
+}
+
+.review-rating {
+    color: #D99A19;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.review-card > p {
+    color: #fafafa;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.review-card small {
+    color: #ffffff;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 35px;
+    background: #1681af;
+    border-radius: 10px;
+}
+
+.no-reviews h3 {
+    color: #ffffff;
+}
+
+.no-reviews p {
+    color: #fffbfb;
+}
+
+.review-message {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.review-field ul.errorlist {
+    color: #D64545;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    .reviews-section {
+        margin: 30px 15px;
+        padding: 22px;
+    }
+
+    .reviews-heading h2 {
+        font-size: 24px;
+    }
+
+    .review-form-container {
+        padding: 20px;
+    }
+
+    .review-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* MOVIEHUB - COMPACT REVIEW PANEL */
+
+.reviews-section {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 28px;
+    background: #0B1824;
+    border: 1px solid #24465A;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(7, 19, 30, 0.15);
+}
+
+.reviews-heading {
+    margin-bottom: 22px;
+}
+
+.reviews-label {
+    color: #0ab9f4;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.reviews-heading h2 {
+    color: #FFFFFF;
+    font-size: 23px;
+    margin: 7px 0 12px;
+}
+
+.average-rating {
+    display: flex;
+    color: #FFFFFF;
+    align-items: center;
+    gap: 12px;
+}
+
+.rating-number {
+    color: #f7f6f6;
+    font-size: 29px;
+}
+
+.rating-stars {
+    color: #50C5E8;
+    font-size: 17px;
+}
+
+.average-rating p {
+    color: #A9C2D0;
+    width: auto;
+    font-size: 12px;
+}
+
+.review-form-container {
+    background: #122638;
+    border: 1px solid #25475B;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+}
+
+.review-form-container h3,
+.review-list > h3 {
+    color: #FFFFFF;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.review-field label {
+    color: #C5DCE8;
+    font-size: 13px;
+}
+
+.review-rating,
+.review-comment {
+    background: #0B1824;
+    color: #FFFFFF;
+    border: 1px solid #31546A;
+    border-radius: 7px;
+}
+
+.review-rating {
+    max-width: 160px;
+}
+
+.review-comment {
+    min-height: 85px;
+}
+
+.review-card {
+    background: #122638;
+    border: 1px solid #25475B;
+    padding: 17px 19px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+}
+
+.review-card:hover {
+    border-color: #50C5E8;
+    transform: translateY(-2px);
+}
+
+.review-card-header h4 {
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+.review-rating {
+    color: #50C5E8;
+}
+
+.review-card > p {
+    color: #C1D4DE;
+    font-size: 13px;
+}
+
+.review-card small {
+    color: #819CAB;
+}
+
+.no-reviews {
+    background: #122638;
+    color: #FFFFFF;
+    padding: 24px;
+}
+
+.no-reviews h3 {
+    color: #FFFFFF;
+}
+
+.no-reviews p {
+    color: #A9C2D0;
+}
+
+@media (max-width: 768px) {
+    .reviews-section {
+        margin: 25px 12px;
+        padding: 18px;
+    }
+}
+
+body.details-page .reviews-section {
+    background: #0B1824 !important;
+    border: 3px solid #50C5E8 !important;
+    padding: 30px !important;
+}
+
+body.details-page .reviews-section {
+    background: #0B1824 !important;
+    border: 3px solid #50C5E8 !important;
+    padding: 30px !important;
+}
+/* FULL MOVIE VIDEO PLAYER */
+
+
+/* MOVIEHUB CUSTOM VIDEO PLAYER */
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(80, 197, 232, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #000;
+}
+
+/* CONTROL PANEL */
+
+.custom-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 18px 20px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(5, 18, 29, 0.95)
+    );
+
+    color: white;
+    box-sizing: border-box;
+}
+
+/* CONTROL BUTTONS */
+
+.custom-controls button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.custom-controls button:hover {
+    background: #50C5E8;
+    color: #0B1824;
+}
+
+/* TIME DISPLAY */
+
+.custom-controls span {
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* PROGRESS BAR */
+
+.custom-controls input[type="range"] {
+    accent-color: #50C5E8;
+    cursor: pointer;
+}
+
+#progressBar {
+    flex: 1;
+    min-width: 60px;
+}
+
+/* VOLUME */
+
+#volumeBar {
+    width: 75px;
+}
