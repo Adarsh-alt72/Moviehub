@@ -46,6 +46,8 @@ class Command(BaseCommand):
                 "genre",
                 "trailer_url",
                 "content_type",
+                "is_featured",
+                "backdrops",
             }
 
             missing_columns = required_columns - set(reader.fieldnames)
@@ -65,14 +67,16 @@ class Command(BaseCommand):
 
                 movie, created = Movie.objects.update_or_create(
                     title=row["title"].strip(),
-                    release_year=int(row["release_year"]),
-                    defaults={
-                        "description": row["description"].strip(),
-                        "poster": row["poster"].strip(),
-                        "genre": genres,
-                        "trailer_url": row["trailer_url"].strip(),
-                        "content_type": row["content_type"].strip().lower(),
-                    },
+                               release_year=int(row["release_year"]),
+           defaults={
+               "description": row["description"].strip(),
+               "poster": row["poster"].strip(),
+               "genre": genres,
+               "trailer_url": row["trailer_url"].strip(),
+               "content_type": row["content_type"].strip().lower(),
+               "is_featured": row["is_featured"].strip().lower() == "true",
+               "backdrop": row.get("backdrop", "").strip(),
+},
                 )
 
                 if created:
