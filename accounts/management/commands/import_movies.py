@@ -74,8 +74,8 @@ class Command(BaseCommand):
                "genre": genres,
                "trailer_url": row["trailer_url"].strip(),
                "content_type": row["content_type"].strip().lower(),
-               "is_featured": row["is_featured"].strip().lower() == "true",
-               "backdrop": row.get("backdrop", "").strip(),
+               "is_featured": (row.get("is_featured") or "").strip().lower() == "true",
+               "backdrop": (row.get("backdrops") or "").strip(),
 },
                 )
 

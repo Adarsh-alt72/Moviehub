@@ -1,16 +1,15 @@
-title,description,poster,release_year,genre,trailer_url,content_type
-Inception,A thief enters dreams to steal secrets,accounts/posters/Inception.jpg,2010,Sci-Fi|Thriller,,movie
+title,description,poster,release_year,genre,trailer_url,content_type,is_featured,backdrops
+Inception,A thief enters dreams to steal secrets,accounts/posters/Inception.jpg,2010,Sci-Fi|Thriller,,movie,true
 Interstellar,A team travels through space to find a new home for humanity,accounts/posters/Interstellar.jpg,2014,Sci-Fi|Drama,,movie
-The Matrix,A hacker discovers the hidden truth about reality,accounts/posters/Matrix.jpg,1999,Sci-Fi|Action,,movie
+The Matrix,A hacker discovers the hidden truth about reality,accounts/posters/Matrix.jpg,1999,Sci-Fi|Action,,movie,true,accounts/backdrops/The-Matrix.jpg
 Jurassic Park,Scientists create a theme park filled with dinosaurs,accounts/posters/Jurassic-Park.jpg,1993,Adventure|Sci-Fi,,movie
 Spider-Man Into the Spider-Verse,A young hero discovers a multiverse of Spider-People,accounts/posters/Spider-Verse.jpg,2018,Animation|Action,,movie
 The Batman,Batman investigates corruption and crime in Gotham,accounts/posters/The-Batman.jpg,2022,Action|Crime,,movie
 Top Gun Maverick,A veteran pilot returns to train elite fighter pilots,accounts/posters/Top-Gun-Maverick.jpg,2022,Action|Drama,,movie
-The Martian,An astronaut fights to survive alone on Mars,accounts/posters/The-Martian.jpg,2015,Sci-Fi|Adventure,,movie
-Knives Out,A detective investigates a mysterious family death,accounts/posters/Knives-Out.jpg,2019,Mystery|Comedy,,movie
+The Martian,An astronaut fights to survive alone on Mars,accounts/posters/The-Martian.jpg,2015,Sci-Fi|Adventure,,movie,true,accounts/backdrops/The-Martian.jpg
 Dune,A young heir faces a dangerous struggle on a desert planet,accounts/posters/Dune.jpg,2021,Sci-Fi|Adventure,,movie
 Stranger Things,Friends uncover supernatural mysteries in their town,accounts/posters/Stranger-Things.jpg,2016,Sci-Fi|Drama,,tv_show
-Breaking Bad,A chemistry teacher enters the world of crime,accounts/posters/Breaking-Bad.jpg,2008,Crime|Drama,,tv_show
+Breaking Bad,A chemistry teacher enters the world of crime,accounts/posters/Breaking-Bad.jpg,2008,Crime|Drama,,tv_show,true,accounts/backdrops/Breaking-Bad.jpg
 Wednesday,A young student investigates mysterious events at her school,accounts/posters/Wednesday.jpg,2022,Comedy|Mystery,,tv_show
 The Witcher,A monster hunter navigates a dangerous fantasy world,accounts/posters/The-Witcher.jpg,2019,Fantasy|Action,,tv_show
 The Queens Gambit,A young chess prodigy rises through competitive chess,accounts/posters/Queens-Gambit.jpg,2020,Drama,,tv_show
@@ -19,13 +18,13 @@ Sherlock,A brilliant detective solves complex London mysteries,accounts/posters/
 Loki,A mysterious time-travel adventure unfolds across timelines,accounts/posters/Loki.jpg,2021,Sci-Fi|Fantasy,,tv_show
 The Boys,A group challenges corrupt superheroes,accounts/posters/The-Boys.jpg,2019,Action|Drama,,tv_show
 One Piece,A young pirate sets out to find legendary treasure,accounts/posters/One-Piece.jpg,2023,Adventure|Fantasy,,tv_show
-Avengers Endgame,The Avengers unite to reverse a devastating catastrophe,accounts/posters/Avengers-Endgame.jpg,2019,Action|Sci-Fi,,movie
+Avengers Endgame,The Avengers unite to reverse a devastating catastrophe,accounts/posters/Avengers-Endgame.jpg,2019,Action|Sci-Fi,,movie,true
 Avatar,A human explorer discovers a world beyond imagination,accounts/posters/Avatar.jpg,2009,Sci-Fi|Adventure,,movie
 Avengers Infinity War,Heroes unite against a powerful universal threat,accounts/posters/Avengers-Infinity-War.jpg,2018,Action|Sci-Fi,,movie
 Black Panther,A young king protects his technologically advanced nation,accounts/posters/Black-Panther.jpg,2018,Action|Adventure,,movie
 Doctor Strange,A surgeon discovers the mystical arts,accounts/posters/Doctor-Strange.jpg,2016,Fantasy|Action,,movie
 Guardians of the Galaxy,A group of unlikely heroes protects the galaxy,accounts/posters/Guardians-of-the-Galaxy.jpg,2014,Sci-Fi|Adventure,,movie
-Iron Man,A brilliant inventor builds an advanced armored suit,accounts/posters/Iron-Man.jpg,2008,Action|Sci-Fi,,movie
+Iron Man,A brilliant inventor builds an advanced armored suit,accounts/posters/Iron-Man.jpg,2008,Action|Sci-Fi,,movie,true,accounts/backdrops/Iron-man.jpg
 Titanic,A romance unfolds aboard a legendary ocean liner,accounts/posters/Titanic.jpg,1997,Romance|Drama,,movie
 Gladiator,A Roman general fights for revenge and justice,accounts/posters/Gladiator.jpg,2000,Action|Drama,,movie
 Oppenheimer,A scientist faces the consequences of creating a powerful weapon,accounts/posters/Oppenheimer.jpg,2023,Drama|History,,movie
