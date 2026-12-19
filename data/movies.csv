@@ -1,4 +1,4 @@
-title,description,poster,release_year,genre,trailer_url,content_type,is_featured,backdrops
+title,description,poster,release_year,genre,trailer_url,content_type,is_featured,backdrop
 Inception,A thief enters dreams to steal secrets,accounts/posters/Inception.jpg,2010,Sci-Fi|Thriller,,movie,true
 Interstellar,A team travels through space to find a new home for humanity,accounts/posters/Interstellar.jpg,2014,Sci-Fi|Drama,,movie
 The Matrix,A hacker discovers the hidden truth about reality,accounts/posters/Matrix.jpg,1999,Sci-Fi|Action,,movie,true,accounts/backdrops/The-Matrix.jpg
